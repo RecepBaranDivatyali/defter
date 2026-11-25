@@ -1,0 +1,160 @@
+/* ==========================================================================
+   Planner — tasarım tokenları
+   Konsept: "Ders defteri / ajanda" (bkz. docs/DESIGN.md)
+   Tüm kontrast oranları docs/DESIGN.md §3'te hesaplanmış ve tablolanmıştır.
+   Renk/ölçü değerlerini bileşenlerde ham yazma; buradaki değişkenleri kullan.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---- Kâğıt (yüzeyler) ------------------------------------------------ */
+  --paper:        #F3F0E7; /* sayfa zemini: hafif gri-yeşil krem, defter kâğıdı */
+  --paper-past:   #EAE6D8; /* geçmiş günler sütun zemini: hafif kurşun kalem / soluk kâğıt */
+  --surface:      #FBF9F3; /* "sayfa üstüne konan" alan: form, açılır panel, takvim gövdesi */
+  --sunken:       #E8E4D6; /* çökük alan: segment arka planı, giriş alanı şeridi */
+  --today-wash:   #F8F0CB; /* takvimde bugünün sütun zemini (çok hafif fosforlu) */
+
+  /* ---- Mürekkep (metin) ------------------------------------------------ */
+  --ink:          #1D2433; /* ana metin, birincil buton zemini */
+  --ink-2:        #474E60; /* ikincil metin */
+  --ink-3:        #5C6374; /* üçüncül: yardımcı metin, placeholder (min 4.7:1) */
+  --ink-inverse:  #FFFFFF; /* koyu/anlamsal dolgu üstü metin */
+
+  /* ---- Çizgiler -------------------------------------------------------- */
+  --rule:         #D6D2C3; /* ince ayraç çizgisi (dekoratif, bilgi taşımaz) */
+  --rule-faint:   #E4E0D2; /* yarım saat çizgisi vb. */
+  --rule-strong:  #8A8676; /* girdi/kontrol kenarlığı (>=3:1) */
+  --margin-line:  #C4553F; /* defterin kırmızı kenar çizgisi (sadece dekoratif, tek yerde) */
+
+  /* ---- Vurgu / anlamsal (kalem renkleri) ------------------------------- */
+  --accent:       #1D5C70; /* bağlantı, odak halkası, seçili sekme: petrol mürekkebi */
+  --accent-tint:  #DCE8EB;
+  --marker:       #F2D45C; /* fosforlu kalem: yalnızca "bugün" işareti */
+  --red:          #A82E1C; /* kırmızı kalem: gecikmiş, Gelmedi, Acil, silme */
+  --red-tint:     #F3DDD6;
+  --green:        #2B6A3C; /* Katıldı */
+  --green-tint:   #DAE9DC;
+  --amber:        #8A5300; /* Mazeretli, işaretlenmemiş uyarısı, limite yakın */
+  --amber-tint:   #F2E3C4;
+  --slate:        #5C6374; /* İptal, nötr */
+
+  /* ---- Devamsızlık durumları (rol → renk) ------------------------------ */
+  --st-attended:  var(--green);
+  --st-absent:    var(--red);
+  --st-excused:   var(--amber);
+  --st-cancelled: var(--slate);
+  --st-pending:   var(--ink-2);
+
+  /* ---- Görev önem dereceleri ------------------------------------------- */
+  --pr-low:       #5C6374;
+  --pr-medium:    #1D5C70;
+  --pr-high:      #8A5300;
+  --pr-urgent:    #A82E1C;
+
+  /* ---- Ders renkleri (10 pigment; hepsi --surface üstünde >=3.5:1) ----- */
+  --course-1:  #B5452F; /* kiremit */
+  --course-2:  #B97708; /* hardal */
+  --course-3:  #667626; /* zeytin */
+  --course-4:  #2E7A5B; /* çam */
+  --course-5:  #1F6F85; /* petrol */
+  --course-6:  #34569B; /* lacivert */
+  --course-7:  #8C4A6B; /* erik */
+  --course-8:  #85603F; /* kahve */
+  --course-9:  #5E6B73; /* kurşun */
+  --course-10: #B04A6A; /* gül */
+
+  /* Bir bileşen kendi rengini --c olarak verir; dolgu = yüzeyle %16 karışım.
+     Metin HER ZAMAN --ink / --ink-2 kalır, renkli metin kullanılmaz. */
+  --tint-strength: 16%;
+
+  /* ---- Tipografi ------------------------------------------------------- */
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
+                "URW Palladio L", P052, Georgia, "Noto Serif", serif;
+  --font-sans:  "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system,
+                Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono:  ui-monospace, "Cascadia Mono", "SF Mono", Consolas,
+                "Liberation Mono", Menlo, monospace;
+
+  --fs-0: 0.75rem;    /* 12  etiket, damga */
+  --fs-1: 0.8125rem;  /* 13  yardımcı metin, takvim blok içi */
+  --fs-2: 0.9375rem;  /* 15  gövde (taban) */
+  --fs-3: 1.0625rem;  /* 17  satır başlığı, ders adı */
+  --fs-4: 1.375rem;   /* 22  bölüm başlığı */
+  --fs-5: 1.875rem;   /* 30  sayfa başlığı */
+  --fs-6: 2.5rem;     /* 40  büyük sayaç (devamsızlık sayısı) */
+
+  --lh-tight: 1.15;
+  --lh-snug:  1.3;
+  --lh-body:  1.5;
+
+  --tracking-stamp: 0.06em; /* DERS / REC / LAB damgaları */
+
+  /* ---- Aralık (4px ızgara) --------------------------------------------- */
+  --sp-1: 0.25rem;  /*  4 */
+  --sp-2: 0.5rem;   /*  8 */
+  --sp-3: 0.75rem;  /* 12 */
+  --sp-4: 1rem;     /* 16 */
+  --sp-5: 1.5rem;   /* 24 */
+  --sp-6: 2rem;     /* 32 */
+  --sp-7: 3rem;     /* 48 */
+  --sp-8: 4.5rem;   /* 72 */
+
+  /* ---- Yerleşim -------------------------------------------------------- */
+  --margin-col:   6rem;    /* "marjin sütunu": saat/tarih/sayaç sütunu, masaüstü (96px) */
+  --margin-col-sm: 4.25rem; /* mobil (68px) */
+  --sidebar-w:    13rem;   /* 208px */
+  --content-max:  72rem;   /* 1152px */
+  --reading-max:  40rem;   /* form / liste okuma genişliği */
+  --tabbar-h:     3.5rem;  /* mobil alt çubuk (56px) */
+  --touch-min:    2.75rem; /* 44px dokunma hedefi */
+
+  /* ---- Takvim ---------------------------------------------------------- */
+  --hour-h:       3rem;    /* 1 saat = 48px; 15 dk = 12px */
+  --hour-label-w: 3rem;
+  --allday-row-h: 1.5rem;
+  --month-cell-min-h: 6.5rem;
+  --block-past-opacity: 0.68; /* geçmiş oturum blokları solukluk çarpanı */
+  --block-past-saturate: 0.70; /* geçmiş oturum blokları renk doygunluğu */
+
+  /* ---- Şekil ----------------------------------------------------------- */
+  --radius-0: 0;       /* takvim blokları, damgalar */
+  --radius-1: 2px;     /* düğme, girdi */
+  --radius-2: 4px;     /* açılır panel (en büyük yarıçap) */
+  --bw: 1px;
+  --bw-bar: 4px;       /* ders bloğu sol çubuğu */
+
+  /* Gölge yok; yalnızca açılır katmanlarda sert, ofsetli "kâğıt altı" izi */
+  --lift: 2px 2px 0 rgb(29 36 51 / 0.16);
+  --scrim: rgb(29 36 51 / 0.38);
+
+  /* ---- Hareket --------------------------------------------------------- */
+  --dur-1: 80ms;
+  --dur-2: 160ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---- Katmanlar ------------------------------------------------------- */
+  --z-sticky: 10;
+  --z-nav: 20;
+  --z-sheet: 40;
+  --z-toast: 50;
+
+  /* ---- Odak ------------------------------------------------------------ */
+  --focus-ring: 2px solid var(--accent);
+  --focus-offset: 2px;
+}
+
+/* Mobil: saat yüksekliği biraz artar (parmakla seçilebilir) */
+@media (max-width: 639.98px) {
+  :root {
+    --hour-h: 3.5rem;
+    --margin-col: var(--margin-col-sm);
+    --fs-5: 1.625rem;
+    --fs-6: 2.125rem;
+  }
+}
+
+/* Hareket azaltma tercihi */
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-1: 0ms; --dur-2: 0ms; }
+}

@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/ea_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:orientation="vertical"
+    android:padding="7dp">
+
+    <!-- Sekme Çubuğu -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="28dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+        <FrameLayout
+            android:layout_width="3dp"
+            android:layout_height="18dp"
+            android:layout_marginEnd="6dp"
+            android:background="@color/widget_margin_red" />
+        <TextView
+            android:id="@+id/ea_tab_exams"
+            android:layout_width="wrap_content"
+            android:layout_height="23dp"
+            android:layout_marginEnd="5dp"
+            android:background="@drawable/widget_btn_ink"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:paddingStart="9dp"
+            android:paddingEnd="9dp"
+            android:text="Sınav Sayacı"
+            android:textColor="@color/widget_on_pill"
+            android:textSize="9.5sp"
+            android:textStyle="bold" />
+        <TextView
+            android:id="@+id/ea_tab_att"
+            android:layout_width="wrap_content"
+            android:layout_height="23dp"
+            android:background="@drawable/widget_btn_outline"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:paddingStart="9dp"
+            android:paddingEnd="9dp"
+            android:text="Devamsızlık"
+            android:textColor="@color/widget_ink"
+            android:textSize="9.5sp"
+            android:textStyle="bold" />
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+        <TextView
+            android:id="@+id/ea_open_btn"
+            android:layout_width="wrap_content"
+            android:layout_height="23dp"
+            android:background="@drawable/widget_btn_outline"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:text="Aç ›"
+            android:textColor="@color/widget_ink"
+            android:textSize="9.5sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="3dp"
+        android:layout_marginBottom="3dp"
+        android:background="@color/widget_rule_strong" />
+
+    <LinearLayout
+        android:id="@+id/earow_0"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginBottom="2.5dp"
+        android:background="@drawable/widget_row_card"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp"
+        android:visibility="gone">
+        <TextView
+            android:id="@+id/earow_dot_0"
+            android:layout_width="5dp"
+            android:layout_height="20dp"
+            android:background="@drawable/widget_pill_10" />
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingStart="7dp"
+            android:paddingEnd="5dp">
+            <TextView
+                android:id="@+id/earow_title_0"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:singleLine="true"
+                android:textColor="@color/widget_ink"
+                android:textSize="10.5sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/earow_sub_0"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:singleLine="true"
+                android:textColor="@color/widget_ink_muted"
+                android:textSize="8.5sp" />
+        </LinearLayout>
+        <TextView
+            android:id="@+id/earow_badge_0"
+            android:layout_width="wrap_content"
+            android:layout_height="19dp"
+            android:background="@drawable/widget_status_ok"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp"
+            android:singleLine="true"
+            android:textColor="@color/widget_ink"
+            android:textSize="8.5sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/earow_1"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginBottom="2.5dp"
+        android:background="@drawable/widget_row_card"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp"
+        android:visibility="gone">
+        <TextView
+            android:id="@+id/earow_dot_1"
+            android:layout_width="5dp"
+            android:layout_height="20dp"
+            android:background="@drawable/widget_pill_10" />
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingStart="7dp"
+            android:paddingEnd="5dp">
+            <TextView
+                android:id="@+id/earow_title_1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:singleLine="true"
+                android:textColor="@color/widget_ink"
+                android:textSize="10.5sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/earow_sub_1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:singleLine="true"
+                android:textColor="@color/widget_ink_muted"
+                android:textSize="8.5sp" />
+        </LinearLayout>
+        <TextView
+            android:id="@+id/earow_badge_1"
+            android:layout_width="wrap_content"
+            android:layout_height="19dp"
+            android:background="@drawable/widget_status_ok"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp"
+            android:singleLine="true"
+            android:textColor="@color/widget_ink"
+            android:textSize="8.5sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/earow_2"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginBottom="2.5dp"
+        android:background="@drawable/widget_row_card"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp"
+        android:visibility="gone">
+        <TextView
+            android:id="@+id/earow_dot_2"
+            android:layout_width="5dp"
+            android:layout_height="20dp"
+            android:background="@drawable/widget_pill_10" />
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingStart="7dp"
+            android:paddingEnd="5dp">
+            <TextView
+                android:id="@+id/earow_title_2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:singleLine="true"
+                android:textColor="@color/widget_ink"
+                android:textSize="10.5sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/earow_sub_2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:singleLine="true"
+                android:textColor="@color/widget_ink_muted"
+                android:textSize="8.5sp" />
+        </LinearLayout>
+        <TextView
+            android:id="@+id/earow_badge_2"
+            android:layout_width="wrap_content"
+            android:layout_height="19dp"
+            android:background="@drawable/widget_status_ok"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp"
+            android:singleLine="true"
+            android:textColor="@color/widget_ink"
+            android:textSize="8.5sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/earow_3"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginBottom="2.5dp"
+        android:background="@drawable/widget_row_card"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp"
+        android:visibility="gone">
+        <TextView
+            android:id="@+id/earow_dot_3"
+            android:layout_width="5dp"
+            android:layout_height="20dp"
+            android:background="@drawable/widget_pill_10" />
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingStart="7dp"
+            android:paddingEnd="5dp">
+            <TextView
+                android:id="@+id/earow_title_3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:singleLine="true"
+                android:textColor="@color/widget_ink"
+                android:textSize="10.5sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/earow_sub_3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:singleLine="true"
+                android:textColor="@color/widget_ink_muted"
+                android:textSize="8.5sp" />
+        </LinearLayout>
+        <TextView
+            android:id="@+id/earow_badge_3"
+            android:layout_width="wrap_content"
+            android:layout_height="19dp"
+            android:background="@drawable/widget_status_ok"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp"
+            android:singleLine="true"
+            android:textColor="@color/widget_ink"
+            android:textSize="8.5sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+    <TextView
+        android:id="@+id/ea_empty"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="Henüz kayıtlı sınav veya ders bulunmuyor."
+        android:textColor="@color/widget_ink_muted"
+        android:textSize="10sp" />
+</LinearLayout>

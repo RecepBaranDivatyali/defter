@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Permissions -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density"
+            android:name=".MainActivity"
+            android:label="@string/title_activity_main"
+            android:theme="@style/AppTheme.NoActionBarLaunch"
+            android:launchMode="singleTask"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>
+
+        <!-- WIDGET 1: Defter · Aylık Ajanda (5x4) -->
+        <receiver
+            android:name=".MonthWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_month_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.defter.planner.month.PREV" />
+                <action android:name="com.defter.planner.month.NEXT" />
+                <action android:name="com.defter.planner.month.RESET" />
+                <action android:name="com.defter.planner.month.SELECT_DAY" />
+                <action android:name="com.defter.planner.month.ATTENDANCE" />
+                <action android:name="com.defter.planner.month.TASK" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/month_widget_info" />
+        </receiver>
+
+        <!-- WIDGET 2: Defter · Bugün & Hızlı Yoklama (4x3) -->
+        <receiver
+            android:name=".TodayWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_today_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.defter.planner.today.PREV" />
+                <action android:name="com.defter.planner.today.NEXT" />
+                <action android:name="com.defter.planner.today.RESET" />
+                <action android:name="com.defter.planner.today.ATTENDANCE" />
+                <action android:name="com.defter.planner.today.TASK" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/today_widget_info" />
+        </receiver>
+
+        <!-- WIDGET 3: Defter · Haftalık Program (5x3) -->
+        <receiver
+            android:name=".WeekWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_week_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.defter.planner.week.PREV" />
+                <action android:name="com.defter.planner.week.NEXT" />
+                <action android:name="com.defter.planner.week.RESET" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/week_widget_info" />
+        </receiver>
+
+        <!-- WIDGET 4: Defter · Sınav & Devamsızlık (4x2) -->
+        <receiver
+            android:name=".ExamsAttendanceWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_ea_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.defter.planner.ea.TAB_EXAMS" />
+                <action android:name="com.defter.planner.ea.TAB_ATT" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/exams_attendance_widget_info" />
+        </receiver>
+
+        <!-- Gece yarısı, saat/tarih değişikliği, yeniden başlatma ve güncelleme için widget yenileyici -->
+        <receiver
+            android:name=".WidgetRefreshReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.defter.planner.ACTION_WIDGET_REFRESH" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Periyodik yedek widget yenileme servisi (JobScheduler) -->
+        <service
+            android:name=".WidgetRefreshJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths"></meta-data>
+        </provider>
+    </application>
+</manifest>

@@ -1,0 +1,826 @@
+/* ==========================================================================
+   Planner — base.css
+   Reset + tipografi + yardımcı sınıflar + ortak ilkel parçalar (primitives).
+   Bileşene özel stiller (takvim ızgarası vb.) Frontend'in bileşen dosyalarında
+   yaşar; ama yalnızca tokens.css'teki değişkenleri ve buradaki sınıfları kullanır.
+   Gradyan, bulanıklık (backdrop-filter), yumuşak gölge YOK — bilinçli.
+   ========================================================================== */
+
+@import "./tokens.css";
+
+/* ---------- 1. Reset ------------------------------------------------------ */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  tab-size: 4;
+}
+
+body, h1, h2, h3, h4, p, figure, blockquote, dl, dd, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+
+img, svg, canvas { display: block; max-width: 100%; }
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+button:disabled, [aria-disabled="true"] { cursor: not-allowed; }
+
+table { border-collapse: collapse; border-spacing: 0; }
+
+[hidden] { display: none !important; }
+
+/* ---------- 2. Temel belge ------------------------------------------------ */
+
+html { background: var(--paper); }
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-2);
+  line-height: var(--lh-body);
+  font-variant-numeric: lining-nums;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+
+::selection { background: var(--marker); color: var(--ink); }
+
+/* Odak: tek tip, her zaman görünür, renk dışında kalınlıkla da ayırt edilir */
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+:focus:not(:focus-visible) { outline: none; }
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+a:hover { text-decoration-thickness: 2px; }
+
+hr {
+  border: 0;
+  border-top: var(--bw) solid var(--rule);
+  margin: var(--sp-5) 0;
+}
+
+/* ---------- 3. Tipografi -------------------------------------------------- */
+/* Başlıklar: serif (defter/gazete hissi). Gövde: sistem sans. Saat/tarih/sayaç: mono. */
+
+h1, h2 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+h1 { font-size: var(--fs-5); }
+h2 { font-size: var(--fs-4); }
+h3 {
+  font-family: var(--font-sans);
+  font-size: var(--fs-3);
+  font-weight: 600;
+  line-height: var(--lh-snug);
+}
+h4 {
+  font-size: var(--fs-1);
+  font-weight: 600;
+  line-height: var(--lh-snug);
+}
+
+small, .caption { font-size: var(--fs-1); color: var(--ink-2); }
+
+/* Zaman, tarih, sayaçlar: sabit genişlikli rakam — sütunlar hizalı kalır */
+.mono  { font-family: var(--font-mono); font-size: 0.92em; letter-spacing: -0.01em; }
+.tnum  { font-variant-numeric: tabular-nums lining-nums; }
+.serif { font-family: var(--font-serif); }
+
+/* Büyük sayaç (ör. devamsızlık "3") */
+.figure {
+  font-family: var(--font-serif);
+  font-size: var(--fs-6);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Bölüm etiketi: metin + sağa uzanan ince çizgi (defter başlık çizgisi).
+   Türkçe büyük harf sorunu (i/İ) yüzünden text-transform: uppercase KULLANILMAZ. */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-size: var(--fs-0);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+}
+.eyebrow::after {
+  content: "";
+  flex: 1;
+  border-top: var(--bw) solid var(--rule-strong);
+}
+
+/* Renk rolleri (metin) — hepsi --surface/--paper üstünde >= 4.9:1 */
+.muted      { color: var(--ink-2); }
+.faint      { color: var(--ink-3); }
+.t-danger   { color: var(--red); }
+.t-warn     { color: var(--amber); }
+.t-ok       { color: var(--green); }
+.t-accent   { color: var(--accent); }
+.strike     { text-decoration: line-through; text-decoration-thickness: 1px; }
+
+/* "Bugün" işareti: fosforlu kalemle hafif eğik çizilmiş bant (gradyan değil, düz renk) */
+.today-mark {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  font-weight: 700;
+}
+.today-mark::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 48% -0.28em 4% -0.28em;
+  background: var(--marker);
+  transform: rotate(-1.2deg);
+}
+
+/* ---------- 4. Yerleşim yardımcıları ------------------------------------- */
+
+.stack   { display: flex; flex-direction: column; gap: var(--gap, var(--sp-3)); }
+.row     { display: flex; align-items: center; gap: var(--gap, var(--sp-3)); }
+.cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap, var(--sp-2)); }
+.grow    { flex: 1 1 auto; min-width: 0; }
+.shrink-0 { flex: none; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--sp-4);
+}
+@media (min-width: 640px) { .container { padding-inline: var(--sp-6); } }
+
+.reading { max-width: var(--reading-max); }
+
+/* Defter satırı ("ledger"): sol marjin sütunu (saat/tarih/sayaç) + kırmızı kenar çizgisi + gövde.
+   Satırlar bitişik olduğu için kenar çizgisi kesintisiz bir dikey çizgi gibi görünür. */
+.ledger { border-top: var(--bw) solid var(--rule-strong); }
+.ledger__row {
+  display: grid;
+  grid-template-columns: var(--margin-col) minmax(0, 1fr);
+  border-bottom: var(--bw) solid var(--rule);
+  min-height: var(--touch-min);
+}
+.ledger__margin {
+  min-width: 0;
+  padding: var(--sp-3) var(--sp-2);
+  text-align: right;
+  border-right: var(--bw) solid var(--margin-line);
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+.ledger__body { padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4); min-width: 0; }
+
+@media (max-width: 639.98px) {
+  .only-desktop-inline { display: none !important; }
+}
+@media (min-width: 640px) {
+  .only-mobile-inline { display: none !important; }
+}
+
+/* ---------- 5. Damgalar (tür etiketleri) --------------------------------- */
+/* Şekilden de ayırt edilir (renge bağımlı değil):
+   DERS = dolu, REC = çerçeveli, LAB = çift çerçeve, DİĞER = kesikli. */
+
+.tag {
+  display: inline-block;
+  padding: 0 var(--sp-1);
+  font-family: var(--font-mono);
+  font-size: var(--fs-0);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: var(--tracking-stamp);
+  color: var(--ink);
+  background: transparent;
+  border: var(--bw) solid var(--ink);
+  border-radius: var(--radius-0);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.tag--lecture    { background: var(--ink); color: var(--ink-inverse); }
+.tag--recitation { /* çerçeveli (varsayılan) */ }
+.tag--lab        { border-style: double; border-width: 3px; line-height: 1.1; padding-block: 1px; }
+.tag--other      { border-style: dashed; }
+.tag--due        { border-style: dashed; color: var(--ink-2); border-color: var(--ink-2); } /* SON: görev son tarihi */
+
+/* ---------- 6. Takvim/oturum bloğu temeli -------------------------------- */
+/* Kullanım: <div class="block" style="--c: var(--course-5)"> … */
+
+.block {
+  --c: var(--course-9);
+  position: relative;
+  min-width: 0;
+  padding: 2px var(--sp-2) 2px calc(var(--sp-2) + 1px);
+  font-size: var(--fs-1);
+  line-height: var(--lh-snug);
+  color: var(--ink);
+  background: var(--sunken); /* color-mix desteklemeyen tarayıcılar için düz yedek */
+  background: color-mix(in srgb, var(--c) var(--tint-strength), var(--surface));
+  border: var(--bw) solid color-mix(in srgb, var(--c) 35%, var(--surface));
+  border-left: var(--bw-bar) solid var(--c);
+  border-radius: var(--radius-0);
+  overflow: hidden;
+}
+.block__time { font-family: var(--font-mono); font-size: var(--fs-0); color: var(--ink-2); }
+.block__title { font-weight: 600; }
+
+/* Etkinlik: dolgusuz, çerçeveli (ders bloğundan şekille ayrışır) */
+.block--event {
+  background: var(--surface);
+  border: 1.5px solid var(--c);
+  padding-left: var(--sp-2);
+}
+/* Görev son tarihi: kesikli çerçeve, dolgusuz */
+.block--due {
+  background: transparent;
+  border: var(--bw) dashed var(--ink-2);
+  padding-left: var(--sp-2);
+}
+/* Durumlar */
+.block--pending     { border-style: dashed; border-left-style: solid; } /* geçmiş, işaretlenmemiş */
+.block--cancelled   { opacity: 0.7; }
+.block--cancelled .block__title { text-decoration: line-through; }
+.block--absent      { outline: var(--bw) solid var(--red); outline-offset: -1px; }
+.block--in-progress {
+  border-left-width: 6px;
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 24%, var(--surface));
+}
+.block--past {
+  opacity: var(--block-past-opacity, 0.68);
+  filter: saturate(var(--block-past-saturate, 0.7));
+}
+.block--past .block__time {
+  color: var(--ink-3);
+}
+.block--pending.block--past {
+  opacity: 0.88;
+  filter: none;
+}
+
+/* ---------- 6.1 Takvim Zaman Katmanları ve Göstergeleri ------------------ */
+/* Sütun Zeminleri (Geçmiş / Bugün / Gelecek) */
+.cal-col--past {
+  background-color: var(--paper-past);
+}
+.cal-col--today {
+  background-color: var(--today-wash);
+}
+.cal-col--future {
+  background-color: transparent;
+}
+
+/* Bugün İçindeki Geçmiş Saatler Arka Plan Gölgesi */
+.cal-today-past-shade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--paper-past);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Gün Başlıkları */
+.cal-day-header--past {
+  background-color: var(--paper-past);
+}
+.cal-day-header--past .cal-weekday-text {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+.cal-day-header--past .cal-day-num {
+  color: var(--ink-3);
+  font-weight: 600;
+}
+
+.cal-day-header--today {
+  background-color: var(--today-wash);
+  border-bottom: 2px solid var(--ink);
+}
+.cal-day-header--today .cal-weekday-text {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.cal-day-header--future {
+  background-color: var(--paper);
+}
+.cal-day-header--future .cal-weekday-text {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.cal-day-header--future .cal-day-num {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Bugün Tarih Rozeti (Koyu mürekkep mühür / chip) */
+.cal-date-badge--today {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.625rem;
+  height: 1.625rem;
+  padding: 0 4px;
+  border-radius: 999px;
+  background-color: var(--ink);
+  color: var(--ink-inverse);
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Sol Zaman Ekseni Anlık Dakika Rozeti (Time Axis Now Badge) */
+.cal-now-axis-badge {
+  position: absolute;
+  right: 2px;
+  transform: translateY(-50%);
+  background-color: var(--red);
+  color: var(--ink-inverse);
+  font-family: var(--font-mono);
+  font-size: var(--fs-0);
+  font-weight: 700;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: var(--radius-1);
+  letter-spacing: -0.02em;
+  z-index: 10;
+  pointer-events: none;
+  box-shadow: 0 1px 2px rgb(168 46 28 / 0.25);
+}
+
+/* Izgara İçi Kırmızı Şimdi Çizgisi ve Kare Damga */
+.cal-now-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--red);
+  z-index: 8;
+  pointer-events: none;
+}
+.cal-now-line__pip {
+  position: absolute;
+  left: 0;
+  top: -2.5px;
+  width: 7px;
+  height: 7px;
+  background-color: var(--red);
+}
+
+/* ---------- 7. Düğmeler -------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: 2.5rem;
+  padding: 0 var(--sp-4);
+  font-size: var(--fs-1);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink-inverse);
+  background: var(--ink);
+  border: var(--bw) solid var(--ink);
+  border-radius: var(--radius-1);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--dur-1) var(--ease);
+}
+.btn:hover { background: #2E384D; text-decoration: none; }
+.btn:active { transform: translateY(1px); }
+.btn:disabled, .btn[aria-disabled="true"] {
+  background: var(--sunken);
+  border-color: var(--rule-strong);
+  color: var(--ink-3);
+  transform: none;
+}
+
+.btn--quiet { color: var(--ink); background: transparent; border-color: var(--rule-strong); }
+.btn--quiet:hover { background: var(--sunken); }
+
+.btn--danger { background: var(--red); border-color: var(--red); color: var(--ink-inverse); }
+.btn--danger:hover { background: #8E2516; border-color: #8E2516; color: var(--ink-inverse); }
+.btn--quiet.t-danger { color: var(--red); }
+
+/* Metin düğmesi: satır içi eylemler ("Yeni görev", "işaretlenmemiş 2 oturum") */
+.btn--text {
+  min-height: var(--touch-min);
+  padding: 0 var(--sp-1);
+  color: var(--accent);
+  background: transparent;
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+.btn--text:hover { background: transparent; text-decoration-thickness: 2px; }
+.btn--text.t-warn { color: var(--amber); }
+
+.btn--sm { min-height: 2rem; padding: 0 var(--sp-3); }
+@media (pointer: coarse) { .btn { min-height: var(--touch-min); } .btn--sm { min-height: 2.25rem; } }
+
+/* ---------- 8. Form elemanları ------------------------------------------- */
+
+.field { display: flex; flex-direction: column; gap: var(--sp-1); }
+.field__label { font-size: var(--fs-1); font-weight: 600; color: var(--ink); }
+.field__hint  { font-size: var(--fs-1); color: var(--ink-2); }
+.field__error { font-size: var(--fs-1); color: var(--red); font-weight: 600; }
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: var(--sp-2) var(--sp-3);
+  color: var(--ink);
+  background: var(--surface);
+  border: var(--bw) solid var(--rule-strong);
+  border-radius: var(--radius-1);
+  line-height: var(--lh-snug);
+}
+.textarea { min-height: 5rem; resize: vertical; }
+.input::placeholder, .textarea::placeholder { color: var(--ink-3); opacity: 1; }
+.input:hover, .select:hover, .textarea:hover { border-color: var(--ink-2); }
+.input:focus-visible, .select:focus-visible, .textarea:focus-visible {
+  border-color: var(--accent);
+  outline-offset: 0;
+}
+.input[aria-invalid="true"], .select[aria-invalid="true"], .textarea[aria-invalid="true"] {
+  border-color: var(--red);
+  border-width: 2px;
+}
+.input:disabled, .select:disabled, .textarea:disabled { background: var(--sunken); color: var(--ink-3); }
+@media (pointer: coarse) { .input, .select { min-height: var(--touch-min); } }
+
+/* Onay kutusu: kare, mürekkep dolgu, CSS ile çizilmiş tik (ikon dosyası yok) */
+.check {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  position: relative;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-0);
+  cursor: pointer;
+}
+.check:checked { background: var(--ink); }
+.check:checked::after {
+  content: "";
+  position: absolute;
+  left: 0.3rem; top: 0.05rem;
+  width: 0.38rem; height: 0.7rem;
+  border: solid var(--ink-inverse);
+  border-width: 0 2px 2px 0;
+  transform: rotate(40deg);
+}
+/* 44px dokunma alanı için etiketi/sarmalayıcıyı .check-hit ile genişlet */
+.check-hit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+}
+
+/* Segment kontrol — devamsızlık durum seçici, Gün/Hafta/Ay geçişi.
+   Markup: <div class="seg" role="radiogroup" aria-label="…">
+             <label class="seg__opt" data-status="absent"><input type="radio" name="…"><span>Gelmedi</span></label> … */
+.seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  background: var(--sunken);
+  border: var(--bw) solid var(--rule-strong);
+  border-radius: var(--radius-1);
+  padding: 2px;
+  gap: 2px;
+}
+.seg__opt { position: relative; display: block; flex: 1 1 auto; min-width: 0; }
+.seg__opt input {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  margin: 0; opacity: 0; cursor: pointer;
+}
+.seg__opt span,
+button.seg__opt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2rem;
+  padding: 0 var(--sp-3);
+  font-size: var(--fs-1);
+  font-weight: 600;
+  color: var(--ink);
+  border-radius: 1px;
+  white-space: nowrap;
+  transition: background-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
+}
+@media (pointer: coarse) {
+  .seg__opt span,
+  button.seg__opt { min-height: 2.5rem; }
+}
+@media (max-width: 639.98px) {
+  .seg__opt span,
+  button.seg__opt {
+    padding: 4px var(--sp-2);
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+  }
+}
+.seg__opt input:hover + span,
+button.seg__opt:hover:not(:disabled) { background: var(--surface); }
+.seg__opt input:checked + span,
+button.seg__opt[aria-checked="true"] { background: var(--ink); color: var(--ink-inverse); }
+.seg__opt[data-status="attended"] input:checked + span,
+button.seg__opt[data-status="attended"][aria-checked="true"] { background: var(--st-attended); color: var(--ink-inverse); }
+.seg__opt[data-status="absent"] input:checked + span,
+button.seg__opt[data-status="absent"][aria-checked="true"] { background: var(--st-absent); color: var(--ink-inverse); }
+.seg__opt[data-status="excused"] input:checked + span,
+button.seg__opt[data-status="excused"][aria-checked="true"] { background: var(--st-excused); color: var(--ink-inverse); }
+.seg__opt[data-status="cancelled"] input:checked + span,
+button.seg__opt[data-status="cancelled"][aria-checked="true"] { background: var(--st-cancelled); color: var(--ink-inverse); }
+.seg__opt input:focus-visible + span,
+button.seg__opt:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.seg__opt input:disabled { cursor: not-allowed; }
+.seg__opt input:disabled + span,
+button.seg__opt:disabled { color: var(--ink-3); background: transparent; opacity: 0.55; }
+
+/* ---------- 9. Önem göstergesi (görev) ----------------------------------- */
+/* 4 hücreli ölçü: dolu hücre sayısı = seviye. Rengi yalnız pekiştirir; sayı + etiket
+   metni (aria-label / görünür metin) bilgiyi taşır.
+   Markup:
+     <span class="prio" data-priority="high" role="img" aria-label="Önem: Yüksek"><i></i><i></i><i></i><i></i></span>
+     veya data-level="3" (her ikisi de desteklenir). */
+.prio {
+  --pc: var(--pr-low);
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 1rem;
+  vertical-align: middle;
+}
+.prio i {
+  display: block;
+  width: 0.3125rem;
+  height: 100%;
+  border: var(--bw) solid var(--pc);
+  background: transparent;
+}
+.prio[data-level="1"],
+.prio[data-priority="low"]    { --pc: var(--pr-low); }
+.prio[data-level="2"],
+.prio[data-priority="medium"] { --pc: var(--pr-medium); }
+.prio[data-level="3"],
+.prio[data-priority="high"]   { --pc: var(--pr-high); }
+.prio[data-level="4"],
+.prio[data-priority="urgent"] { --pc: var(--pr-urgent); }
+
+.prio[data-level="1"] i:nth-child(-n+1),
+.prio[data-priority="low"] i:nth-child(-n+1),
+.prio[data-level="2"] i:nth-child(-n+2),
+.prio[data-priority="medium"] i:nth-child(-n+2),
+.prio[data-level="3"] i:nth-child(-n+3),
+.prio[data-priority="high"] i:nth-child(-n+3),
+.prio[data-level="4"] i:nth-child(-n+4),
+.prio[data-priority="urgent"] i:nth-child(-n+4) { background: var(--pc); }
+
+/* ---------- 10. Devamsızlık çetelesi ------------------------------------- */
+/* El yapımı "çetele": her devamsızlık bir çizgi, 5.'si öncekileri çaprazlar.
+   Süs/özet amaçlı (aria-hidden); asıl bilgi metin satırıdır.
+   Markup: <span class="tally" aria-hidden="true"><span class="tally__g"><i></i><i></i><i></i><i></i><i></i></span><span class="tally__g"><i></i></span></span> */
+.tally { display: inline-flex; align-items: center; gap: var(--sp-3); height: 1.25rem; color: var(--ink); }
+.tally__g { position: relative; display: inline-flex; gap: 5px; height: 100%; }
+.tally__g > i { display: block; width: 2px; height: 100%; background: currentColor; }
+.tally__g > i:nth-child(5) {
+  position: absolute;
+  left: -3px; right: -3px; top: 50%;
+  width: auto; height: 2px;
+  transform: rotate(-26deg);
+}
+.tally--warn { color: var(--amber); }
+.tally--over { color: var(--red); }
+
+/* Limit varsa: kare hücre şeridi (dolu = devamsızlık, boş = kalan hak) */
+.cells { display: inline-flex; flex-wrap: wrap; gap: 3px; }
+.cells i {
+  display: block;
+  width: 0.75rem; height: 0.75rem;
+  border: var(--bw) solid var(--ink-2);
+}
+.cells i.is-used { background: var(--ink); border-color: var(--ink); }
+.cells--warn i.is-used { background: var(--amber); border-color: var(--amber); }
+.cells--over i.is-used { background: var(--red); border-color: var(--red); }
+
+/* ---------- 11. Katmanlar (açılır panel / alt sayfa) --------------------- */
+
+.sheet {
+  background: var(--surface);
+  color: var(--ink);
+  border: var(--bw) solid var(--ink);
+  border-radius: var(--radius-2);
+  box-shadow: var(--lift);
+}
+.scrim { position: fixed; inset: 0; background: var(--scrim); z-index: var(--z-sheet); }
+
+/* ---------- 12. Boş durum ------------------------------------------------ */
+/* Çizgili boş defter sayfası: düz metin + tek eylem. İllüstrasyon yok. */
+.empty {
+  max-width: 28rem;
+  padding: var(--sp-5) var(--sp-4);
+  border: var(--bw) dashed var(--rule-strong);
+  border-radius: var(--radius-0);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  align-items: flex-start;
+}
+.empty__title { font-family: var(--font-serif); font-size: var(--fs-3); font-weight: 700; }
+.empty__text  { color: var(--ink-2); font-size: var(--fs-1); }
+
+/* ---------- 13. Yazdırma / hareket --------------------------------------- */
+
+/* Yalnızca yazdırma görünümünde beliren yardımcı sınıf */
+.print-only { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  :root {
+    --paper: #FFFFFF;
+    --paper-inset: #FFFFFF;
+    --surface: #FFFFFF;
+    --ink: #000000;
+    --ink-2: #1A1A1A;
+    --ink-3: #444444;
+    --rule: #888888;
+    --rule-strong: #000000;
+  }
+
+  html, body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 9pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Etkileşimli kabuk, gezinme, paneller, butonlar ve filtre çubuklarını gizle */
+  nav,
+  .nav,
+  .no-print,
+  .scrim,
+  .sheet,
+  .btn,
+  button.btn,
+  .seg,
+  .filter-bar,
+  .toolbar,
+  [role="tablist"],
+  [role="dialog"] {
+    display: none !important;
+  }
+
+  /* Sadece yazdırmada görünen başlık/not öğeleri */
+  .print-only {
+    display: block !important;
+  }
+
+  /* Uygulama kabuğu: tek sütun, tam genişlik, sıfır kenar boşluğu */
+  .app-shell,
+  .app-main,
+  .container {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  /* Haftalık takvim ızgarası: 7 sütunu koru ve sayfa kırılmalarını yönet */
+  .cal-week-grid {
+    display: grid !important;
+    grid-template-columns: repeat(7, 1fr) !important;
+    width: 100% !important;
+    border: 1px solid #000000 !important;
+    background: #FFFFFF !important;
+  }
+
+  .cal-week-grid > * {
+    border-color: #000000 !important;
+    min-width: 0 !important;
+  }
+
+  /* Ders / etkinlik blokları ve liste satırları sayfa ortasında bölünmesin */
+  .block,
+  .ledger__row,
+  .cal-day-col,
+  .cal-session {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Mürekkep tasarrufu: blok zeminleri beyaz, sol şerit ve çerçeve net siyah/pigment */
+  .block {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border: 1px solid #000000 !important;
+    border-left-width: 4px !important;
+    border-left-color: var(--c, #000000) !important;
+    box-shadow: none !important;
+  }
+
+  .block__title,
+  .block__meta {
+    color: #000000 !important;
+  }
+
+  .tag {
+    border-color: #000000 !important;
+    color: #000000 !important;
+    background: transparent !important;
+  }
+  .tag--lecture {
+    background: #000000 !important;
+    color: #FFFFFF !important;
+  }
+
+  .ledger {
+    background: #FFFFFF !important;
+    border-color: #000000 !important;
+  }
+  .ledger::before {
+    background: #000000 !important;
+  }
+  .ledger__row {
+    border-bottom: 1px solid #000000 !important;
+  }
+}
+

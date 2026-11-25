@@ -1,0 +1,50 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Secrets & signing credentials (NEVER commit)
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p8
+*.p12
+*.cer
+*.certSigningRequest
+*.mobileprovision
+keystore.properties
+android/keystore.properties
+android/local.properties
+store-secrets/
+ios-certs/
+ExportOptions.plist
+
+# Native release & build outputs
+release_outputs/
+android/build/
+android/.gradle/
+android/app/build/
+ios/App/build/
+build/

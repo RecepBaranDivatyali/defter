@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Defter</string>
+    <string name="title_activity_main">Defter</string>
+    <string name="package_name">com.defter.planner</string>
+    <string name="custom_url_scheme">com.defter.planner</string>
+
+    <string name="widget_label">Defter · Aylık Ajanda (5×4)</string>
+    <string name="widget_description">Tüm ders, sınav ve görevleri tek bakışta gösteren etkileşimli aylık ajanda</string>
+
+    <string name="widget_month_label">Defter · Aylık Ajanda (5×4)</string>
+    <string name="widget_month_desc">Tüm ders, sınav ve görevleri tek bakışta gösteren etkileşimli aylık ajanda</string>
+
+    <string name="widget_today_label">Defter · Bugün &amp; Hızlı Yoklama (4×3)</string>
+    <string name="widget_today_desc">Günlük program, ana ekrandan tek dokunuşla yoklama (✓/✕) ve görev tamamlama</string>
+
+    <string name="widget_week_label">Defter · Haftalık Program (5×3)</string>
+    <string name="widget_week_desc">Pazartesi–Pazar 7 sütunlu haftalık ders, derslik ve sınav tablosu</string>
+
+    <string name="widget_ea_label">Defter · Sınav &amp; Devamsızlık (4×2)</string>
+    <string name="widget_ea_desc">Yaklaşan sınav geri sayımı ve ders bazlı devamsızlık takip kartı</string>
+</resources>
