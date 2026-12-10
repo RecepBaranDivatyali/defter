@@ -48,3 +48,5 @@ android/.gradle/
 android/app/build/
 ios/App/build/
 build/
+
+.vercel
